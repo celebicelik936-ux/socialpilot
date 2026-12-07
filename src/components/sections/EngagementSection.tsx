@@ -2,174 +2,117 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export function EngagementSection() {
-  const [followers, setFollowers] = useState("");
-  const [likes, setLikes] = useState("");
-  const [comments, setComments] = useState("");
-  const [shares, setShares] = useState("");
-  const [saves, setSaves] = useState("");
+  const [followers, setFollowers] = useState("10000");
+  const [likes, setLikes] = useState("850");
+  const [comments, setComments] = useState("120");
+  const [shares, setShares] = useState("45");
+  const [saves, setSaves] = useState("85");
   const [result, setResult] = useState<number | null>(null);
-  const [error, setError] = useState("");
 
-  const calculateEngagement = () => {
-    const followerCount = Number(followers);
-    const totalLikes = Number(likes || 0);
-    const totalComments = Number(comments || 0);
-    const totalShares = Number(shares || 0);
-    const totalSaves = Number(saves || 0);
+  const calculate = () => {
+    const f = Number(followers);
+    const total =
+      Number(likes) +
+      Number(comments) +
+      Number(shares) +
+      Number(saves);
 
-    if (!followers || followerCount <= 0) {
-      setError("Lütfen geçerli bir takipçi sayısı girin.");
+    if (!Number.isFinite(f) || f <= 0) {
       setResult(null);
       return;
     }
 
-    const values = [totalLikes, totalComments, totalShares, totalSaves];
-
-    if (values.some((value) => value < 0 || !Number.isFinite(value))) {
-      setError("Etkileşim değerleri negatif olamaz.");
-      setResult(null);
-      return;
-    }
-
-    const totalEngagement = values.reduce((sum, value) => sum + value, 0);
-    const rate = (totalEngagement / followerCount) * 100;
-
-    setResult(rate);
-    setError("");
+    setResult((total / f) * 100);
   };
 
-  const resetCalculator = () => {
+  const reset = () => {
     setFollowers("");
     setLikes("");
     setComments("");
     setShares("");
     setSaves("");
     setResult(null);
-    setError("");
   };
 
-  const inputClass =
-    "w-full rounded-lg border border-gray-300 bg-background px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
+  const fields = [
+    { label: "Takipçi Sayısı", value: followers, setter: setFollowers },
+    { label: "Beğeni Sayısı", value: likes, setter: setLikes },
+    { label: "Yorum Sayısı", value: comments, setter: setComments },
+    { label: "Paylaşım Sayısı", value: shares, setter: setShares },
+    { label: "Kaydetme Sayısı", value: saves, setter: setSaves },
+  ];
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold">Etkileşim Oranı Hesaplayıcı</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="text-muted-foreground mt-2">
           Sosyal medya gönderilerinizin etkileşim oranını ücretsiz hesaplayın.
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Gönderi İstatistikleri</CardTitle>
+          <CardTitle>Hesaplama Bilgileri</CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-5">
-          <div>
-            <label className="mb-2 block text-sm font-medium">
-              Takipçi Sayısı *
-            </label>
-            <input
-              type="number"
-              min="1"
-              placeholder="Örn: 10000"
-              value={followers}
-              onChange={(e) => setFollowers(e.target.value)}
-              className={inputClass}
-            />
-          </div>
-
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-2 block text-sm font-medium">
-                Beğeni Sayısı
-              </label>
-              <input
-                type="number"
-                min="0"
-                placeholder="Örn: 500"
-                value={likes}
-                onChange={(e) => setLikes(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 block text-sm font-medium">
-                Yorum Sayısı
-              </label>
-              <input
-                type="number"
-                min="0"
-                placeholder="Örn: 50"
-                value={comments}
-                onChange={(e) => setComments(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 block text-sm font-medium">
-                Paylaşım Sayısı
-              </label>
-              <input
-                type="number"
-                min="0"
-                placeholder="Örn: 25"
-                value={shares}
-                onChange={(e) => setShares(e.target.value)}
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 block text-sm font-medium">
-                Kaydetme Sayısı
-              </label>
-              <input
-                type="number"
-                min="0"
-                placeholder="Örn: 75"
-                value={saves}
-                onChange={(e) => setSaves(e.target.value)}
-                className={inputClass}
-              />
-            </div>
+            {fields.map((field) => (
+              <div key={field.label} className="space-y-2">
+                <label className="text-sm font-medium">
+                  {field.label}
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  value={field.value}
+                  onChange={(e) => {
+                    field.setter(e.target.value);
+                    setResult(null);
+                  }}
+                  className="w-full rounded-lg border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-primary"
+                  placeholder="0"
+                />
+              </div>
+            ))}
           </div>
-
-          {error && (
-            <p className="text-sm font-medium text-red-500">{error}</p>
-          )}
 
           <div className="flex flex-wrap gap-3">
-            <Button onClick={calculateEngagement}>
+            <button
+              onClick={calculate}
+              className="rounded-lg bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90"
+            >
               Etkileşim Oranını Hesapla
-            </Button>
+            </button>
 
-            <Button variant="outline" onClick={resetCalculator}>
+            <button
+              onClick={reset}
+              className="rounded-lg border px-5 py-2.5 font-medium hover:bg-muted"
+            >
               Temizle
-            </Button>
+            </button>
           </div>
 
           {result !== null && (
-            <div className="rounded-xl border border-blue-500/30 bg-blue-500/5 p-6 text-center">
+            <div className="rounded-xl border bg-muted/40 p-6 text-center">
               <p className="text-sm text-muted-foreground">
                 Etkileşim Oranınız
               </p>
-              <p className="mt-2 text-4xl font-bold text-blue-600">
-                %{result.toFixed(2)}
+              <p className="mt-2 text-4xl font-bold text-primary">
+                {result.toFixed(2)}%
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Toplam etkileşim:{" "}
-                {Number(likes || 0) +
-                  Number(comments || 0) +
-                  Number(shares || 0) +
-                  Number(saves || 0)}
+              <p className="mt-3 text-sm text-muted-foreground">
+                Bu sonuç, toplam etkileşimin takipçi sayısına bölünmesiyle
+                hesaplanmıştır.
               </p>
             </div>
           )}
@@ -178,16 +121,22 @@ export function EngagementSection() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Hesaplama Nasıl Yapılır?</CardTitle>
+          <CardTitle>Nasıl Hesaplanır?</CardTitle>
         </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Etkileşim oranı; beğeni, yorum, paylaşım ve kaydetme sayılarının
-            toplamının takipçi sayısına bölünüp 100 ile çarpılmasıyla hesaplanır.
+        <CardContent className="space-y-2 text-sm text-muted-foreground">
+          <p>
+            Etkileşim Oranı = (Beğeni + Yorum + Paylaşım + Kaydetme)
+            / Takipçi Sayısı × 100
           </p>
-          <div className="mt-4 rounded-lg bg-muted p-4 text-center font-semibold">
-            (Toplam Etkileşim ÷ Takipçi Sayısı) × 100
-          </div>
+          <p>
+            Örneğin 10.000 takipçisi ve toplam 1.100 etkileşimi olan
+            bir hesabın etkileşim oranı %11 olur.
+          </p>
+          <p>
+            Bu, takipçi sayısına dayalı bir hesaplama yöntemidir.
+            Platformlara ve kullanılan ölçüm yöntemine göre sonuçlar
+            değişebilir.
+          </p>
         </CardContent>
       </Card>
     </div>
