@@ -1,9 +1,22 @@
+
 "use client";
 
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, Edit, Trash2, Calendar, Eye, Heart, MessageCircle, Share, BarChart3, Clock } from "lucide-react";
+import {
+  Plus,
+  Edit,
+  Trash2,
+  Calendar,
+  Eye,
+  Heart,
+  MessageCircle,
+  Share,
+  BarChart3,
+  Clock,
+} from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Post = {
   id: string;
@@ -25,7 +38,7 @@ type Post = {
 const demoPosts: Post[] = [
   {
     id: "1",
-    content: "🚀 Exciting news! Our new summer collection is launching next week. Get ready for vibrant colors and sustainable materials that will transform your wardrobe! #SummerFashion #Sustainable #NewCollection",
+    content: "🚀 Exciting news! Our new summer collection is launching next week. Get ready for vibrant colors and sustainable materials! #SummerFashion #Sustainable #NewCollection",
     platforms: ["Instagram", "Facebook", "Twitter"],
     scheduledAt: "2025-06-12T10:00:00Z",
     status: "scheduled",
@@ -35,7 +48,7 @@ const demoPosts: Post[] = [
   },
   {
     id: "2",
-    content: "🎉 Milestone alert! We've just hit 10,000 amazing followers! Thank you for being part of our incredible journey. Here's to the next 10K! 💪 #Milestone #ThankYou #Community",
+    content: "🎉 Milestone alert! We've just hit 10,000 amazing followers! Thank you for being part of our journey! 💪 #Milestone #ThankYou #Community",
     platforms: ["Instagram", "Facebook", "LinkedIn"],
     scheduledAt: "2025-06-10T14:00:00Z",
     status: "posted",
@@ -51,7 +64,7 @@ const demoPosts: Post[] = [
   },
   {
     id: "3",
-    content: "⚠️ Maintenance Notice: Our servers will be undergoing scheduled maintenance tonight from 11 PM to 3 AM EST. We apologize for any inconvenience. #Maintenance #ServerUpdate",
+    content: "⚠️ Maintenance Notice: Our servers will undergo scheduled maintenance tonight from 11 PM to 3 AM EST. #Maintenance #ServerUpdate",
     platforms: ["Twitter", "LinkedIn"],
     scheduledAt: "2025-06-09T22:00:00Z",
     status: "failed",
@@ -60,7 +73,7 @@ const demoPosts: Post[] = [
   },
   {
     id: "4",
-    content: "💡 Behind the scenes: Ever wondered how we create our products? Take a peek into our design studio where innovation meets creativity! #BehindTheScenes #Design #Innovation",
+    content: "💡 Behind the scenes: Ever wondered how we create our products? Take a peek into our design studio! #BehindTheScenes #Design #Innovation",
     platforms: ["TikTok", "Instagram"],
     scheduledAt: "2025-06-13T16:00:00Z",
     status: "scheduled",
@@ -70,7 +83,7 @@ const demoPosts: Post[] = [
   },
   {
     id: "5",
-    content: "📊 Industry Insight: The future of social media marketing lies in authentic storytelling and genuine community building. What's your take? #MarketingTips #Industry #SocialMedia",
+    content: "📊 Industry Insight: The future of social media marketing lies in authentic storytelling and genuine community building. #MarketingTips #Industry #SocialMedia",
     platforms: ["LinkedIn"],
     scheduledAt: "2025-06-11T09:00:00Z",
     status: "posted",
@@ -86,7 +99,7 @@ const demoPosts: Post[] = [
   },
   {
     id: "6",
-    content: "🌟 Customer Spotlight: Meet Sarah, who transformed her style with our pieces! Share your transformation story in the comments. #CustomerSpotlight #Transformation #Style",
+    content: "🌟 Customer Spotlight: Meet Sarah, who transformed her style with our pieces! Share your story in the comments. #CustomerSpotlight #Transformation #Style",
     platforms: ["Instagram", "Facebook"],
     scheduledAt: "2025-06-14T12:00:00Z",
     status: "draft",
@@ -96,9 +109,12 @@ const demoPosts: Post[] = [
 ];
 
 export function PostsSection() {
+  const { language } = useLanguage();
+  const isEnglish = language === "en";
+  const t = (tr: string, en: string) => (isEnglish ? en : tr);
+
   const [posts] = useState<Post[]>(demoPosts);
 
-  // Placeholder CRUD handlers
   const handleAdd = () => {};
   const handleEdit = () => {};
   const handleDelete = () => {};
@@ -123,83 +139,121 @@ export function PostsSection() {
     }
   };
 
+  const getStatusLabel = (status: Post["status"]) => {
+    const labels = {
+      scheduled: t("Zamanlandı", "Scheduled"),
+      posted: t("Yayınlandı", "Published"),
+      failed: t("Başarısız", "Failed"),
+      draft: t("Taslak", "Draft"),
+    };
+    return labels[status];
+  };
+
   const totalPosts = posts.length;
-  const scheduledPosts = posts.filter(p => p.status === "scheduled").length;
-  const postedPosts = posts.filter(p => p.status === "posted").length;
-  const draftPosts = posts.filter(p => p.status === "draft").length;
+  const scheduledPosts = posts.filter((p) => p.status === "scheduled").length;
+  const postedPosts = posts.filter((p) => p.status === "posted").length;
+  const draftPosts = posts.filter((p) => p.status === "draft").length;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h2 className="text-xl font-bold">Content Management</h2>
+        <h2 className="text-xl font-bold">
+          {t("İçerik Yönetimi", "Content Management")}
+        </h2>
         <Button onClick={handleAdd} className="w-full sm:w-auto">
           <Plus className="mr-2 h-4 w-4" />
-          Create Post
+          {t("Gönderi Oluştur", "Create Post")}
         </Button>
       </div>
 
-      {/* Quick Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Posts</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              {t("Toplam Gönderi", "Total Posts")}
+            </CardTitle>
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalPosts}</div>
-            <p className="text-xs text-muted-foreground">All content pieces</p>
+            <p className="text-xs text-muted-foreground">
+              {t("Tüm içerikler", "All content pieces")}
+            </p>
           </CardContent>
         </Card>
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Scheduled</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              {t("Zamanlanan", "Scheduled")}
+            </CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{scheduledPosts}</div>
-            <p className="text-xs text-muted-foreground">Ready to publish</p>
+            <p className="text-xs text-muted-foreground">
+              {t("Yayınlanmaya hazır", "Ready to publish")}
+            </p>
           </CardContent>
         </Card>
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Published</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              {t("Yayınlanan", "Published")}
+            </CardTitle>
             <Eye className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{postedPosts}</div>
-            <p className="text-xs text-muted-foreground">Live content</p>
+            <p className="text-xs text-muted-foreground">
+              {t("Yayındaki içerikler", "Live content")}
+            </p>
           </CardContent>
         </Card>
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Drafts</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              {t("Taslaklar", "Drafts")}
+            </CardTitle>
             <Edit className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{draftPosts}</div>
-            <p className="text-xs text-muted-foreground">Work in progress</p>
+            <p className="text-xs text-muted-foreground">
+              {t("Üzerinde çalışılanlar", "Work in progress")}
+            </p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Posts List */}
       <div className="space-y-4">
         {posts.map((post) => (
           <Card key={post.id}>
             <CardHeader>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{getMediaTypeIcon(post.mediaType)}</span>
+                  <span className="text-2xl">
+                    {getMediaTypeIcon(post.mediaType)}
+                  </span>
                   <div>
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-muted-foreground" />
-                      <span className="font-medium">{new Date(post.scheduledAt).toLocaleString()}</span>
+                      <span className="font-medium">
+                        {new Date(post.scheduledAt).toLocaleString(
+                          isEnglish ? "en-US" : "tr-TR"
+                        )}
+                      </span>
                     </div>
                     {post.campaign && (
-                      <p className="text-xs text-muted-foreground">Campaign: {post.campaign}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {t("Kampanya", "Campaign")}: {post.campaign}
+                      </p>
                     )}
                   </div>
                 </div>
+
                 <div className="flex items-center gap-2">
                   <span
                     className={`text-xs px-3 py-1 rounded-full font-medium ${
@@ -212,21 +266,22 @@ export function PostsSection() {
                         : "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
                     }`}
                   >
-                    {post.status.charAt(0).toUpperCase() + post.status.slice(1)}
+                    {getStatusLabel(post.status)}
                   </span>
                 </div>
               </div>
             </CardHeader>
+
             <CardContent className="space-y-4">
-              {/* Content Preview */}
               <div className="p-4 bg-muted/50 rounded-lg">
                 <p className="text-sm line-clamp-3">{post.content}</p>
               </div>
 
-              {/* Platforms & Tags */}
               <div className="flex flex-col sm:flex-row gap-4">
                 <div className="flex-1">
-                  <h4 className="text-sm font-medium mb-2">Platforms</h4>
+                  <h4 className="text-sm font-medium mb-2">
+                    {t("Platformlar", "Platforms")}
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {post.platforms.map((platform) => (
                       <span
@@ -239,8 +294,11 @@ export function PostsSection() {
                     ))}
                   </div>
                 </div>
+
                 <div className="flex-1">
-                  <h4 className="text-sm font-medium mb-2">Tags</h4>
+                  <h4 className="text-sm font-medium mb-2">
+                    {t("Etiketler", "Tags")}
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map((tag) => (
                       <span
@@ -254,43 +312,71 @@ export function PostsSection() {
                 </div>
               </div>
 
-              {/* Engagement Stats (for posted content) */}
               {post.engagement && (
                 <div className="border-t pt-4">
-                  <h4 className="text-sm font-medium mb-3">Performance</h4>
+                  <h4 className="text-sm font-medium mb-3">
+                    {t("Performans", "Performance")}
+                  </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div className="flex items-center gap-2 text-sm">
                       <Heart className="h-4 w-4 text-red-500" />
-                      <span className="font-medium">{post.engagement.likes.toLocaleString()}</span>
-                      <span className="text-muted-foreground">likes</span>
+                      <span className="font-medium">
+                        {post.engagement.likes.toLocaleString(
+                          isEnglish ? "en-US" : "tr-TR"
+                        )}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {t("beğeni", "likes")}
+                      </span>
                     </div>
+
                     <div className="flex items-center gap-2 text-sm">
                       <MessageCircle className="h-4 w-4 text-blue-500" />
-                      <span className="font-medium">{post.engagement.comments.toLocaleString()}</span>
-                      <span className="text-muted-foreground">comments</span>
+                      <span className="font-medium">
+                        {post.engagement.comments.toLocaleString(
+                          isEnglish ? "en-US" : "tr-TR"
+                        )}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {t("yorum", "comments")}
+                      </span>
                     </div>
+
                     <div className="flex items-center gap-2 text-sm">
                       <Share className="h-4 w-4 text-green-500" />
-                      <span className="font-medium">{post.engagement.shares.toLocaleString()}</span>
-                      <span className="text-muted-foreground">shares</span>
+                      <span className="font-medium">
+                        {post.engagement.shares.toLocaleString(
+                          isEnglish ? "en-US" : "tr-TR"
+                        )}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {t("paylaşım", "shares")}
+                      </span>
                     </div>
+
                     <div className="flex items-center gap-2 text-sm">
                       <Eye className="h-4 w-4 text-purple-500" />
-                      <span className="font-medium">{post.engagement.views.toLocaleString()}</span>
-                      <span className="text-muted-foreground">views</span>
+                      <span className="font-medium">
+                        {post.engagement.views.toLocaleString(
+                          isEnglish ? "en-US" : "tr-TR"
+                        )}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {t("görüntülenme", "views")}
+                      </span>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* Actions */}              <div className="flex justify-end gap-2 pt-4 border-t">
+              <div className="flex justify-end gap-2 pt-4 border-t">
                 <Button variant="outline" size="sm" onClick={handleEdit}>
                   <Edit className="mr-2 h-4 w-4" />
-                  Edit
+                  {t("Düzenle", "Edit")}
                 </Button>
                 <Button variant="destructive" size="sm" onClick={handleDelete}>
                   <Trash2 className="mr-2 h-4 w-4" />
-                  Delete
+                  {t("Sil", "Delete")}
                 </Button>
               </div>
             </CardContent>
