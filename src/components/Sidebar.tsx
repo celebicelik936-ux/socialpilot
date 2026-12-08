@@ -12,21 +12,11 @@ import {
   Target,
   X,
   Eye,
+  Languages,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-
-const navItems = [
-  { key: "dashboard", label: "Kontrol Paneli", icon: Home },
-  { key: "overview", label: "Genel Bakış", icon: Eye },
-  { key: "posts", label: "Gönderiler", icon: Calendar },
-  { key: "analytics", label: "Analizler", icon: BarChart2 },
-  { key: "engagement", label: "Etkileşim", icon: MessageCircle },
-  { key: "campaigns", label: "Kampanyalar", icon: Target },
-  { key: "customers", label: "Müşteriler", icon: UserCheck },
-  { key: "users", label: "Kullanıcılar", icon: Users },
-  { key: "settings", label: "Ayarlar", icon: Settings },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export function Sidebar({
   selected,
@@ -39,6 +29,21 @@ export function Sidebar({
   isOpen?: boolean;
   onClose?: () => void;
 }) {
+  const { language, changeLanguage } = useLanguage();
+  const isEnglish = language === "en";
+
+  const navItems = [
+    { key: "dashboard", label: isEnglish ? "Dashboard" : "Kontrol Paneli", icon: Home },
+    { key: "overview", label: isEnglish ? "Overview" : "Genel Bakış", icon: Eye },
+    { key: "posts", label: isEnglish ? "Posts" : "Gönderiler", icon: Calendar },
+    { key: "analytics", label: isEnglish ? "Analytics" : "Analizler", icon: BarChart2 },
+    { key: "engagement", label: isEnglish ? "Engagement" : "Etkileşim", icon: MessageCircle },
+    { key: "campaigns", label: isEnglish ? "Campaigns" : "Kampanyalar", icon: Target },
+    { key: "customers", label: isEnglish ? "Customers" : "Müşteriler", icon: UserCheck },
+    { key: "users", label: isEnglish ? "Users" : "Kullanıcılar", icon: Users },
+    { key: "settings", label: isEnglish ? "Settings" : "Ayarlar", icon: Settings },
+  ];
+
   const handleItemClick = (key: string) => {
     onSelect(key);
     if (onClose) onClose();
@@ -68,7 +73,7 @@ export function Sidebar({
         <div className="px-6 py-5 border-b">
           <h2 className="text-2xl font-bold">SocialPilot</h2>
           <p className="text-xs text-muted-foreground mt-1">
-            Sosyal Medya Araçları
+            {isEnglish ? "Social Media Tools" : "Sosyal Medya Araçları"}
           </p>
         </div>
 
@@ -90,8 +95,19 @@ export function Sidebar({
           ))}
         </nav>
 
-        <div className="p-4 text-xs text-muted-foreground text-center border-t">
-          © {new Date().getFullYear()} SocialPilot
+        <div className="p-4 border-t space-y-3">
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => changeLanguage(isEnglish ? "tr" : "en")}
+          >
+            <Languages className="mr-2 h-4 w-4" />
+            {isEnglish ? "Türkçe'ye geç" : "Switch to English"}
+          </Button>
+
+          <p className="text-xs text-muted-foreground text-center">
+            © {new Date().getFullYear()} SocialPilot
+          </p>
         </div>
       </aside>
     </>
