@@ -8,6 +8,11 @@ export const metadata: Metadata = {
     "Free social media tools to calculate Instagram engagement, analyze social media performance and improve your online presence.",
   alternates: {
     canonical: "https://howtofixpro.com/en",
+    languages: {
+      tr: "https://howtofixpro.com/",
+      en: "https://howtofixpro.com/en",
+      "x-default": "https://howtofixpro.com/",
+    },
   },
 };
 
