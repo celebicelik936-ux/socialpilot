@@ -104,15 +104,11 @@ export function Sidebar({
           ))}
         </nav>
 
-        <div className="p-4 border-t space-y-3">
-          <Button
-            variant="outline"
-            className="w-full"
-            onClick={() => changeLanguage(isEnglish ? "tr" : "en")}
-          >
-            <Languages className="mr-2 h-4 w-4" />
-            {isEnglish ? "Türkçe'ye geç" : "Switch to English"}
-          </Button>
+      <div className="p-4 border-t">
+  <p className="text-xs text-muted-foreground text-center">
+    © {new Date().getFullYear()} SocialPilot
+  </p>
+</div>
 
           <p className="text-xs text-muted-foreground text-center">
             © {new Date().getFullYear()} SocialPilot
