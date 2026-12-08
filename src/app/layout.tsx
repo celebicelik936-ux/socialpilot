@@ -16,9 +16,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SocialPilot | Sosyal Medya Araçları",
+  metadataBase: new URL("https://howtofixpro.com"),
+  title: {
+    default: "Instagram Beğeni Hesaplama ve Sosyal Medya Araçları | SocialPilot",
+    template: "%s | SocialPilot",
+  },
   description:
-    "SocialPilot ile sosyal medya hesaplarını analiz et, etkileşim oranlarını hesapla ve hashtag önerileri keşfet. Free social media tools and analytics.",
+    "Instagram beğeni oranını hesaplayın, sosyal medya etkileşiminizi analiz edin ve ücretsiz sosyal medya araçlarını keşfedin.",
+  alternates: {
+    languages: {
+      tr: "/",
+      en: "/en",
+      "x-default": "/",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
