@@ -70,21 +70,21 @@ export function Sidebar({
           </Button>
         </div>
 
-       <div className="px-6 py-5 border-b space-y-3">
-  <h2 className="text-2xl font-bold">SocialPilot</h2>
-  <p className="text-xs text-muted-foreground mt-1">
-    {isEnglish ? "Social Media Tools" : "Sosyal Medya Araçları"}
-  </p>
+        <div className="px-6 py-5 border-b space-y-3">
+          <h2 className="text-2xl font-bold">SocialPilot</h2>
+          <p className="text-xs text-muted-foreground mt-1">
+            {isEnglish ? "Social Media Tools" : "Sosyal Medya Araçları"}
+          </p>
 
-  <Button
-    variant="outline"
-    className="w-full"
-    onClick={() => changeLanguage(isEnglish ? "tr" : "en")}
-  >
-    <Languages className="mr-2 h-4 w-4" />
-    {isEnglish ? "Türkçe'ye geç" : "Switch to English"}
-  </Button>
-</div>
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => changeLanguage(isEnglish ? "tr" : "en")}
+          >
+            <Languages className="mr-2 h-4 w-4" />
+            {isEnglish ? "Türkçe'ye geç" : "Switch to English"}
+          </Button>
+        </div>
 
         <nav className="flex-1 py-4 lg:py-6 px-4 space-y-2">
           {navItems.map((item) => (
@@ -104,12 +104,7 @@ export function Sidebar({
           ))}
         </nav>
 
-      <div className="p-4 border-t">
-  <p className="text-xs text-muted-foreground text-center">
-    © {new Date().getFullYear()} SocialPilot
-  </p>
-</div>
-
+        <div className="p-4 border-t">
           <p className="text-xs text-muted-foreground text-center">
             © {new Date().getFullYear()} SocialPilot
           </p>
